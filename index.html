@@ -1,0 +1,2060 @@
+# Summer-Travel
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>探索夢號 · 石垣島快閃郵輪互動指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       CSS CUSTOM PROPERTIES
+    ======================================== */
+    :root {
+      --royal-blue:    #030f26;
+      --abyss-black:   #010810;
+      --navy-mid:      #071430;
+      --card-bg:       rgba(5, 20, 55, 0.72);
+      --card-hover:    rgba(8, 28, 72, 0.92);
+      --gold:          #d4af37;
+      --gold-light:    #f0d060;
+      --gold-glow:     rgba(212,175,55,0.35);
+      --teal:          #4dffe0;
+      --teal-glow:     rgba(77,255,224,0.22);
+      --coral:         #ff7a6b;
+      --coral-glow:    rgba(255,122,107,0.30);
+      --text-bright:   #f8faff;
+      --text-mid:      #b8cce8;
+      --text-dim:      #5a7aaa;
+      --border-glass:  1px solid rgba(255,255,255,0.07);
+      --border-gold:   1px solid rgba(212,175,55,0.28);
+      --border-teal:   1px solid rgba(77,255,224,0.22);
+      --radius-sm:     10px;
+      --radius-md:     18px;
+      --radius-lg:     28px;
+      --shadow-deep:   0 12px 40px rgba(0,0,0,0.55);
+      --transition:    all 0.32s cubic-bezier(0.4,0,0.2,1);
+      --font-display:  'Playfair Display', 'Noto Sans TC', serif;
+      --font-body:     'Outfit', 'Noto Sans TC', sans-serif;
+    }
+
+    /* ========================================
+       RESET & BASE
+    ======================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--abyss-black);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 10%, rgba(3,70,160,0.22) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 85% 85%, rgba(212,175,55,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse 40% 60% at 50% 50%, rgba(1,8,16,0.9) 0%, transparent 100%);
+      background-attachment: fixed;
+      color: var(--text-bright);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Starfield */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 15%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 60%, rgba(77,255,224,0.5) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 40% 75%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 92% 25%, rgba(212,175,55,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 55%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 90%, rgba(255,255,255,0.4) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--abyss-black); }
+    ::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.35); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* ========================================
+       MARQUEE TICKER
+    ======================================== */
+    .ticker-strip {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: linear-gradient(90deg, var(--abyss-black) 0%, rgba(7,20,48,0.98) 50%, var(--abyss-black) 100%);
+      border-bottom: 1px solid rgba(212,175,55,0.4);
+      padding: 0;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(212,175,55,0.12);
+    }
+
+    .ticker-label {
+      flex-shrink: 0;
+      background: var(--gold);
+      color: var(--abyss-black);
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      padding: 0 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .ticker-track {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-content {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: ticker-scroll 38s linear infinite;
+    }
+
+    .ticker-content span {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      padding: 0 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ticker-content span.separator {
+      color: var(--gold);
+      padding: 0 6px;
+      font-size: 1rem;
+    }
+
+    @keyframes ticker-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ========================================
+       LAYOUT
+    ======================================== */
+    .app-wrapper {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 28px 28px 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========================================
+       HEADER / HERO BANNER
+    ======================================== */
+    .hero-header {
+      text-align: center;
+      padding: 52px 20px 44px;
+      position: relative;
+    }
+
+    .hero-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(3,40,110,0.4) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .ship-icon {
+      font-size: 4.5rem;
+      display: block;
+      margin-bottom: 8px;
+      animation: float-ship 5s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(77,255,224,0.6));
+    }
+
+    .hero-tag {
+      font-size: 0.78rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(135deg, var(--gold-light) 0%, #fff 45%, var(--teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 14px;
+      text-shadow: none;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.28rem);
+      color: var(--text-mid);
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-weight: 400;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      background: rgba(212,175,55,0.12);
+      border: var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 18px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* ========================================
+       NAVIGATION TABS
+    ======================================== */
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      border: var(--border-glass);
+      color: var(--text-mid);
+      padding: 13px 22px;
+      font-family: var(--font-body);
+      font-size: 0.97rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: var(--transition);
+      backdrop-filter: blur(16px);
+    }
+
+    .tab-btn:hover {
+      background: var(--card-hover);
+      color: var(--text-bright);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212,175,55,0.22) 0%, rgba(3,40,110,0.5) 100%);
+      border: var(--border-gold);
+      color: var(--gold-light);
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .tab-btn .tab-icon { font-size: 1.15rem; }
+
+    /* ========================================
+       GLASS CARD
+    ======================================== */
+    .glass-card {
+      background: var(--card-bg);
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-deep);
+      backdrop-filter: blur(20px);
+      transition: var(--transition);
+    }
+
+    .glass-card:hover { border-color: rgba(212,175,55,0.18); }
+
+    /* ========================================
+       TAB PANES
+    ======================================== */
+    .tab-pane { display: none; animation: fade-in 0.4s ease; }
+    .tab-pane.active { display: block; }
+
+    /* ========================================
+       SECTION TITLES
+    ======================================== */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+    }
+
+    /* ========================================
+       TAB 1: PLANNER
+    ======================================== */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 1080px) { .planner-grid { grid-template-columns: 1fr; } }
+
+    .planner-left { display: flex; flex-direction: column; gap: 20px; }
+
+    .port-card { border-left: 4px solid var(--gold); }
+
+    .port-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 10px;
+    }
+
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+
+    .badge {
+      padding: 4px 12px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-blue  { background: rgba(2,100,210,0.22); color: #7ec8ff; border: 1px solid rgba(2,100,210,0.4); }
+    .badge-coral { background: rgba(255,122,107,0.18); color: var(--coral); border: 1px solid rgba(255,122,107,0.35); }
+    .badge-gold  { background: rgba(212,175,55,0.18); color: var(--gold-light); border: var(--border-gold); }
+
+    .port-desc { color: var(--text-mid); font-size: 0.97rem; margin-bottom: 16px; }
+
+    .day-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+
+    .day-pill {
+      background: rgba(5,15,38,0.6);
+      border: var(--border-glass);
+      color: var(--text-mid);
+      padding: 8px 18px;
+      border-radius: 99px;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .day-pill:hover { color: var(--text-bright); }
+
+    .day-pill.active {
+      background: var(--gold);
+      color: var(--abyss-black);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    /* Timeline */
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 18px;
+    }
+
+    .time-estimate {
+      font-size: 0.82rem;
+      color: var(--teal);
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+
+    .timeline { position: relative; padding-left: 26px; margin-bottom: 18px; max-height: 360px; overflow-y: auto; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold) 0%, rgba(212,175,55,0.1) 100%);
+    }
+
+    .timeline-empty {
+      text-align: center;
+      padding: 40px 10px;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 18px;
+      animation: slide-up 0.3s ease;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--abyss-black);
+      border: 3px solid var(--gold);
+      z-index: 2;
+    }
+
+    .timeline-item:hover::before { background: var(--gold); }
+
+    .tl-card {
+      background: rgba(3,15,38,0.5);
+      border: var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tl-card h4 { font-size: 0.97rem; font-weight: 700; color: var(--text-bright); margin-bottom: 2px; }
+    .tl-card p  { font-size: 0.8rem; color: var(--text-mid); }
+
+    .tl-actions { display: flex; align-items: center; gap: 10px; }
+
+    .tl-time-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--teal);
+      background: rgba(77,255,224,0.1);
+      padding: 2px 9px;
+      border-radius: 5px;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-remove:hover { color: var(--coral); transform: scale(1.2); }
+
+    /* Progress bar */
+    .prog-wrap { border-top: var(--border-glass); padding-top: 14px; }
+
+    .prog-bar-bg {
+      height: 9px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+
+    .prog-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--gold) 100%);
+      border-radius: 99px;
+      transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .prog-bar-fill.overtime { background: var(--coral) !important; box-shadow: 0 0 10px var(--coral-glow); }
+
+    .prog-labels { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-dim); font-weight: 600; }
+
+    /* Right planner */
+    .planner-right { display: flex; flex-direction: column; }
+
+    .right-header { margin-bottom: 14px; }
+    .right-header h3 { font-size: 1.22rem; font-weight: 700; color: var(--text-bright); }
+    .right-header p  { font-size: 0.82rem; color: var(--text-dim); }
+
+    .attractions-list { display: flex; flex-direction: column; gap: 14px; max-height: 640px; overflow-y: auto; padding-right: 4px; }
+
+    /* Attraction card */
+    .attr-card {
+      background: var(--card-bg);
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      height: 126px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .attr-card:hover {
+      transform: translateX(5px);
+      border-color: var(--gold);
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .attr-thumb {
+      width: 114px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      gap: 4px;
+    }
+
+    .attr-thumb .big-emoji { font-size: 2.2rem; }
+
+    .cat-badge {
+      position: absolute;
+      bottom: 6px;
+      font-size: 0.62rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .attr-body {
+      flex: 1;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .attr-body h4 { font-size: 1.02rem; font-weight: 700; color: var(--text-bright); margin-bottom: 4px; }
+
+    .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .mpill {
+      font-size: 0.73rem;
+      color: var(--text-mid);
+      background: rgba(255,255,255,0.05);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .mpill.gold { color: var(--gold-light); font-weight: 700; }
+
+    .attr-footer { display: flex; justify-content: space-between; align-items: center; }
+
+    .attr-price { font-size: 0.8rem; color: var(--text-dim); }
+
+    .btn-add {
+      background: none;
+      border: none;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.97rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .attr-card:hover .btn-add { transform: scale(1.18); }
+
+    /* Detailed compare panel (JS toggle) */
+    .attr-detail-panel {
+      display: none;
+      background: rgba(2,12,36,0.85);
+      border-top: 1px solid rgba(212,175,55,0.2);
+      padding: 16px 20px;
+      animation: fade-in 0.25s ease;
+    }
+
+    .attr-detail-panel.open { display: block; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .detail-cell { background: rgba(5,20,55,0.6); border-radius: 8px; padding: 10px 14px; }
+    .detail-cell .label { font-size: 0.72rem; color: var(--text-dim); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.8px; }
+    .detail-cell .value { font-size: 0.92rem; font-weight: 700; color: var(--text-bright); }
+
+    .detail-desc { font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; border-top: var(--border-glass); padding-top: 10px; }
+
+    /* ========================================
+       TAB 2: DIRECTORY
+    ======================================== */
+    .dir-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap { flex: 1; max-width: 440px; }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--card-bg);
+      border: var(--border-glass);
+      border-radius: 99px;
+      padding: 12px 22px;
+      color: var(--text-bright);
+      font-family: var(--font-body);
+      font-size: 0.97rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow); }
+    .search-wrap input::placeholder { color: var(--text-dim); }
+
+    .fpills { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .fpill {
+      background: var(--card-bg);
+      border: var(--border-glass);
+      color: var(--text-mid);
+      padding: 8px 18px;
+      border-radius: 99px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .fpill:hover { color: var(--text-bright); }
+
+    .fpill.active {
+      background: var(--gold);
+      color: var(--abyss-black);
+      border-color: var(--gold);
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .dir-card {
+      background: var(--card-bg);
+      border: var(--border-glass);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-deep);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .dir-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 32px var(--gold-glow);
+    }
+
+    .dir-banner {
+      height: 130px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dir-banner::after {
+      content: attr(data-emoji);
+      position: absolute;
+      font-size: 5rem;
+      opacity: 0.22;
+      right: -10px;
+      bottom: -14px;
+    }
+
+    .dir-port-tag {
+      background: rgba(212,175,55,0.88);
+      color: var(--abyss-black);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 5px;
+      z-index: 1;
+      letter-spacing: 0.5px;
+    }
+
+    .dir-rating {
+      background: rgba(0,0,0,0.65);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      z-index: 1;
+    }
+
+    .dir-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .dir-body h4 { font-size: 1.14rem; font-weight: 700; color: var(--text-bright); margin-bottom: 6px; }
+
+    .dir-desc {
+      color: var(--text-mid);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .dir-meta { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; border-top: var(--border-glass); padding-top: 12px; }
+
+    .dir-meta-row { display: flex; justify-content: space-between; color: var(--text-dim); }
+    .dir-meta-row strong { color: var(--text-bright); }
+
+    /* Compare panel (click to expand) */
+    .dir-compare {
+      padding: 0 18px 16px;
+      display: none;
+      animation: fade-in 0.22s ease;
+    }
+
+    .dir-compare.open { display: block; }
+
+    .compare-toggle {
+      width: 100%;
+      background: rgba(212,175,55,0.1);
+      border: var(--border-gold);
+      color: var(--gold-light);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 0;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      margin-bottom: 10px;
+    }
+
+    .compare-toggle:hover { background: rgba(212,175,55,0.22); }
+
+    .compare-bars { display: flex; flex-direction: column; gap: 7px; }
+
+    .cbar-row { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; }
+
+    .cbar-label { color: var(--text-dim); width: 60px; flex-shrink: 0; }
+
+    .cbar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
+
+    .cbar-fill { height: 100%; border-radius: 99px; transition: width 0.6s ease; }
+
+    .cbar-val { color: var(--gold-light); font-weight: 700; width: 32px; text-align: right; flex-shrink: 0; }
+
+    /* ========================================
+       TAB 3: BUDGET
+    ======================================== */
+    .budget-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 960px) { .budget-grid { grid-template-columns: 1fr; } }
+
+    .form-label {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .form-group { margin-bottom: 22px; }
+
+    .num-wrap { display: flex; align-items: center; gap: 12px; }
+
+    .num-btn {
+      width: 42px;
+      height: 42px;
+      background: rgba(255,255,255,0.06);
+      border: var(--border-glass);
+      color: var(--text-bright);
+      font-size: 1.25rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .num-btn:hover { background: var(--gold); color: var(--abyss-black); border-color: var(--gold); }
+
+    #budget-guests {
+      width: 64px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      background: none;
+      border: none;
+      color: var(--text-bright);
+    }
+
+    select.form-select {
+      width: 100%;
+      background: rgba(3,15,38,0.85);
+      border: var(--border-glass);
+      color: var(--text-bright);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.97rem;
+      outline: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    select.form-select:focus { border-color: var(--gold); }
+
+    .checkboxes { margin-top: 22px; display: flex; flex-direction: column; gap: 13px; }
+
+    .cbx-label {
+      display: block;
+      position: relative;
+      padding-left: 33px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-bright);
+      user-select: none;
+    }
+
+    .cbx-label input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; }
+
+    .cbx-mark {
+      position: absolute;
+      top: 2px;
+      left: 0;
+      height: 22px;
+      width: 22px;
+      background: rgba(255,255,255,0.05);
+      border: var(--border-glass);
+      border-radius: 5px;
+      transition: var(--transition);
+    }
+
+    .cbx-label:hover .cbx-mark { background: rgba(255,255,255,0.1); }
+
+    .cbx-label input:checked ~ .cbx-mark {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .cbx-mark::after {
+      content: '';
+      position: absolute;
+      display: none;
+      left: 7px;
+      top: 3px;
+      width: 6px;
+      height: 11px;
+      border: solid var(--abyss-black);
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+
+    .cbx-label input:checked ~ .cbx-mark::after { display: block; }
+
+    .budget-tip {
+      margin-top: 22px;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    /* Receipt */
+    .receipt-card {
+      background: linear-gradient(175deg, rgba(22,40,77,0.92) 0%, rgba(3,15,38,0.98) 100%);
+      border: 1px dashed rgba(212,175,55,0.3);
+    }
+
+    .receipt-header { text-align: center; padding: 10px 0 14px; }
+
+    .receipt-label {
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .grand-total {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 14px var(--gold-glow);
+      font-family: var(--font-display);
+    }
+
+    .receipt-divider { border-top: 1px dashed rgba(212,175,55,0.2); margin: 14px 0; }
+
+    .receipt-items { display: flex; flex-direction: column; gap: 11px; }
+
+    .ri { display: flex; justify-content: space-between; font-size: 0.88rem; }
+    .ri-label { color: var(--text-mid); flex: 1; margin-right: 8px; }
+    .ri-val { font-weight: 700; color: var(--text-bright); flex-shrink: 0; }
+
+    .receipt-footer { text-align: right; font-size: 0.97rem; color: var(--text-mid); padding-top: 14px; }
+    .receipt-footer strong { font-size: 1.25rem; color: var(--teal); }
+
+    /* ========================================
+       TAB 4: CHECKLIST
+    ======================================== */
+    .checklist-wrap { display: flex; flex-direction: column; gap: 22px; }
+
+    .progress-card { border-left: 4px solid var(--teal); }
+
+    .prog-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
+    .prog-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text-bright); }
+
+    .prog-pct { font-size: 1.6rem; font-weight: 900; color: var(--teal); }
+
+    .prog-hint { font-size: 0.84rem; color: var(--text-mid); margin-top: 6px; }
+
+    .add-card { padding: 14px 24px; }
+
+    .add-form { display: flex; gap: 12px; }
+
+    .add-form input {
+      flex: 1;
+      background: rgba(3,15,38,0.7);
+      border: var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      color: var(--text-bright);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .add-form input:focus { border-color: var(--teal); }
+    .add-form input::placeholder { color: var(--text-dim); }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--abyss-black);
+      border: none;
+      padding: 0 24px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 14px var(--teal-glow); }
+
+    .chk-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 900px) { .chk-columns { grid-template-columns: 1fr; } }
+
+    .chk-col h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: var(--border-glass);
+    }
+
+    .chk-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .chk-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(3,15,38,0.35);
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .chk-item:hover { border-color: rgba(255,255,255,0.06); background: rgba(3,15,38,0.6); }
+    .chk-item.completed .cbx-label { text-decoration: line-through; color: var(--text-dim); }
+
+    .btn-del {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 0.95rem;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .chk-item:hover .btn-del { opacity: 1; }
+    .btn-del:hover { color: var(--coral); transform: scale(1.15); }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    .app-footer {
+      text-align: center;
+      padding: 32px 0 22px;
+      border-top: 1px solid rgba(212,175,55,0.15);
+      margin-top: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-ship { font-size: 1.6rem; display: block; margin-bottom: 6px; opacity: 0.6; }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .footer-sig {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* ========================================
+       ANIMATIONS
+    ======================================== */
+    @keyframes float-ship {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      33%  { transform: translateY(-8px) rotate(1.5deg); }
+      66%  { transform: translateY(-4px) rotate(-1deg); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========================================
+       GRADIENT BANNERS FOR DIRECTION CARDS
+    ======================================== */
+    .bg-view    { background: linear-gradient(135deg, #0b2040 0%, #0a4a6e 100%); }
+    .bg-food    { background: linear-gradient(135deg, #2a0a10 0%, #6b1a25 100%); }
+    .bg-culture { background: linear-gradient(135deg, #1a1a0a 0%, #4a4a10 100%); }
+    .bg-shop    { background: linear-gradient(135deg, #0a1a2a 0%, #1a3a6a 100%); }
+
+    /* Route selector chip */
+    .route-chip-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-bg);
+      border: var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 9px 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .route-chip-label { font-size: 0.9rem; color: var(--text-mid); font-weight: 600; }
+
+    select#route-selector {
+      background: rgba(3,15,38,0.85);
+      border: var(--border-glass);
+      color: var(--text-bright);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      outline: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    select#route-selector:focus { border-color: var(--gold); }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .app-wrapper { padding: 16px 16px 0; }
+      .hero-title  { font-size: 2rem; }
+      .planner-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===========================
+       MARQUEE TICKER
+  =========================== -->
+  <div class="ticker-strip">
+    <div class="ticker-label">⚓ 航訊快報</div>
+    <div class="ticker-track">
+      <div class="ticker-content" id="ticker">
+        <span>🛳️ 探索夢號 · 3天2夜石垣島快閃 · 2026 夏季特別航次</span>
+        <span class="separator">✦</span>
+        <span>📅 Day 1：基隆港 16:00 啟航，晚間享用歡迎晚宴與甲板星空秀</span>
+        <span class="separator">✦</span>
+        <span>🏝️ Day 2：石垣島停靠 8 小時，川平灣玻璃船、石垣牛燒肉必排</span>
+        <span class="separator">✦</span>
+        <span>🌊 Day 3：海上巡航返抵基隆 · 請於 13:00 前完成行李寄艙</span>
+        <span class="separator">✦</span>
+        <span>🍽️ 船上免費餐廳包含中西自助、日式料理、輕食吧，全程吃到飽</span>
+        <span class="separator">✦</span>
+        <span>🎰 The Palace 套房旅客尊享私人露台、管家服務與獨立泳池</span>
+        <span class="separator">✦</span>
+        <span>⚠️ 登岸前請務必攜帶護照正本與郵輪房卡，回船截止時間提前 90 分鐘</span>
+        <span class="separator">✦</span>
+        <span>💴 石垣島建議攜帶日圓現金，部分商家不受理信用卡</span>
+        <span class="separator">✦</span>
+        <!-- Duplicate for seamless scroll -->
+        <span>🛳️ 探索夢號 · 3天2夜石垣島快閃 · 2026 夏季特別航次</span>
+        <span class="separator">✦</span>
+        <span>📅 Day 1：基隆港 16:00 啟航，晚間享用歡迎晚宴與甲板星空秀</span>
+        <span class="separator">✦</span>
+        <span>🏝️ Day 2：石垣島停靠 8 小時，川平灣玻璃船、石垣牛燒肉必排</span>
+        <span class="separator">✦</span>
+        <span>🌊 Day 3：海上巡航返抵基隆 · 請於 13:00 前完成行李寄艙</span>
+        <span class="separator">✦</span>
+        <span>🍽️ 船上免費餐廳包含中西自助、日式料理、輕食吧，全程吃到飽</span>
+        <span class="separator">✦</span>
+        <span>🎰 The Palace 套房旅客尊享私人露台、管家服務與獨立泳池</span>
+        <span class="separator">✦</span>
+        <span>⚠️ 登岸前請務必攜帶護照正本與郵輪房卡，回船截止時間提前 90 分鐘</span>
+        <span class="separator">✦</span>
+        <span>💴 石垣島建議攜帶日圓現金，部分商家不受理信用卡</span>
+        <span class="separator">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       APP WRAPPER
+  =========================== -->
+  <div class="app-wrapper">
+
+    <!-- HERO HEADER -->
+    <div class="hero-header">
+      <span class="ship-icon">🛳️</span>
+      <div class="hero-tag">Dream Cruises · 星夢郵輪</div>
+      <h1 class="hero-title">探索夢號<br>石垣島快閃互動指南</h1>
+      <p class="hero-subtitle">3天2夜 · 皇家藍深海旅程 · 互動規劃 · 行李清單 · 預算試算</p>
+      <div class="hero-badges">
+        <span class="hero-badge">⚓ 基隆出發</span>
+        <span class="hero-badge">🏝️ 石垣島快閃</span>
+        <span class="hero-badge">👑 The Palace 套房</span>
+        <span class="hero-badge">🍣 石垣牛美食</span>
+      </div>
+    </div>
+
+    <!-- ROUTE SELECTOR -->
+    <div class="route-chip-wrap">
+      <span class="route-chip-label">選擇航線：</span>
+      <select id="route-selector">
+        <option value="4d3n">4天3夜 (那霸 + 石垣島)</option>
+        <option value="8d7n">8天7夜 (高知 + 橫濱 + 清水 + 大阪)</option>
+        <option value="3d2n" selected>3天2夜 (石垣島快閃)</option>
+      </select>
+    </div>
+
+    <!-- NAV TABS -->
+    <nav class="nav-bar">
+      <button class="tab-btn active" data-tab="planner">
+        <span class="tab-icon">🗺️</span> 行程規劃
+      </button>
+      <button class="tab-btn" data-tab="directory">
+        <span class="tab-icon">🔍</span> 景點導覽
+      </button>
+      <button class="tab-btn" data-tab="budget">
+        <span class="tab-icon">💰</span> 預算試算
+      </button>
+      <button class="tab-btn" data-tab="checklist">
+        <span class="tab-icon">📋</span> 行李清單
+      </button>
+    </nav>
+
+    <!-- ===========================
+         TAB 1: PLANNER
+    =========================== -->
+    <section id="planner" class="tab-pane active">
+      <div class="planner-grid">
+
+        <!-- LEFT -->
+        <div class="planner-left">
+          <!-- Port status -->
+          <div class="glass-card port-card">
+            <h3 class="port-title" id="port-title">載入中...</h3>
+            <div class="badge-row">
+              <span class="badge badge-blue" id="port-time-badge" style="display:none">⏱️ 停靠: -- 小時</span>
+              <span class="badge badge-coral" id="port-alert-badge" style="display:none">⚠️ 提早 1.5h 回船</span>
+            </div>
+            <p class="port-desc" id="port-desc">載入中...</p>
+            <div class="day-pills" id="day-pills"></div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="glass-card">
+            <div class="timeline-header">
+              <span>我的日程表</span>
+              <span class="time-estimate" id="time-estimate">預估: 0 小時</span>
+            </div>
+            <div class="timeline" id="timeline">
+              <div class="timeline-empty">
+                <p>🔍 點擊右方景點「➕ 排入」今日行程</p>
+              </div>
+            </div>
+            <div class="prog-wrap">
+              <div class="prog-bar-bg">
+                <div class="prog-bar-fill" id="prog-fill" style="width:0%"></div>
+              </div>
+              <div class="prog-labels">
+                <span>上岸 0h</span>
+                <span id="prog-limit">限額 8h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="planner-right">
+          <div class="right-header">
+            <h3>推薦景點 & 活動</h3>
+            <p>點擊展開詳情 · ➕ 加入行程</p>
+          </div>
+          <div class="attractions-list" id="attractions-list"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===========================
+         TAB 2: DIRECTORY
+    =========================== -->
+    <section id="directory" class="tab-pane">
+      <div class="section-title">全航線景點總覽</div>
+      <div class="section-sub">點擊卡片展開評分比較 · 篩選快速找到心儀景點</div>
+
+      <div class="dir-controls">
+        <div class="search-wrap">
+          <input type="text" id="dir-search" placeholder="🔍 搜尋景點名稱、分類或港口...">
+        </div>
+        <div class="fpills" id="dir-filters">
+          <button class="fpill active" data-filter="all">全部</button>
+          <button class="fpill" data-filter="view">🏞️ 自然景觀</button>
+          <button class="fpill" data-filter="shop">🛍️ 購物商圈</button>
+          <button class="fpill" data-filter="food">🥩 美食佳餚</button>
+          <button class="fpill" data-filter="culture">🏯 歷史人文</button>
+        </div>
+      </div>
+
+      <div class="dir-grid" id="dir-grid"></div>
+    </section>
+
+    <!-- ===========================
+         TAB 3: BUDGET
+    =========================== -->
+    <section id="budget" class="tab-pane">
+      <div class="section-title">郵輪旅費試算</div>
+      <div class="section-sub">依人數、艙房與額外消費估算總花費</div>
+
+      <div class="budget-grid">
+        <!-- Form -->
+        <div class="glass-card">
+          <div class="form-group">
+            <label class="form-label" for="budget-guests">出行人數：</label>
+            <div class="num-wrap">
+              <button class="num-btn" id="guests-minus">－</button>
+              <input type="number" id="budget-guests" value="2" min="1" max="10" readonly>
+              <button class="num-btn" id="guests-plus">＋</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="budget-cabin">艙房類型：</label>
+            <select class="form-select" id="budget-cabin">
+              <option value="interior">標準內側客房 (NT$ 12,900 起 / 人)</option>
+              <option value="oceanview">精選海景客房 (NT$ 15,900 起 / 人)</option>
+              <option value="balcony" selected>露台客房 (NT$ 19,900 起 / 人)</option>
+              <option value="palace">👑 The Palace 皇宮套房 (NT$ 39,900 起 / 人)</option>
+            </select>
+          </div>
+
+          <div class="checkboxes">
+            <label class="form-label">額外消費選項：</label>
+            <label class="cbx-label">
+              <input type="checkbox" id="budget-wifi" checked>
+              <span class="cbx-mark"></span>
+              海上衛星 Wi-Fi (NT$ 450 / 每日每台)
+            </label>
+            <label class="cbx-label">
+              <input type="checkbox" id="budget-excur" checked>
+              <span class="cbx-mark"></span>
+              岸上遊覽車觀光行程 (NT$ 2,500 / 每人每港口)
+            </label>
+            <label class="cbx-label">
+              <input type="checkbox" id="budget-food">
+              <span class="cbx-mark"></span>
+              付費特色餐廳升級一次 (NT$ 1,500 / 每人)
+            </label>
+          </div>
+
+          <p class="budget-tip">
+            💡 郵輪票價包含大部分免費餐廳膳食、表演活動及設施使用。<br>
+            票價以所選航程標準雙人房每人均攤計。匯率: 1 JPY ≈ 0.22 TWD。
+          </p>
+        </div>
+
+        <!-- Receipt -->
+        <div class="glass-card receipt-card">
+          <div class="receipt-header">
+            <div class="receipt-label">預估帳單總額</div>
+            <div class="grand-total" id="grand-total">NT$ 0</div>
+          </div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-items" id="receipt-items"></div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-footer">
+            每人均攤：<strong id="per-person">NT$ 0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================
+         TAB 4: CHECKLIST
+    =========================== -->
+    <section id="checklist" class="tab-pane">
+      <div class="section-title">快閃行李清單</div>
+      <div class="section-sub">勾選狀態自動儲存，重新整理不遺失</div>
+
+      <div class="checklist-wrap">
+        <!-- Progress -->
+        <div class="glass-card progress-card">
+          <div class="prog-top">
+            <span class="prog-title">行李整理進度</span>
+            <span class="prog-pct" id="chk-pct">0%</span>
+          </div>
+          <div class="prog-bar-bg">
+            <div class="prog-bar-fill" id="chk-prog-fill" style="width:0%;background:linear-gradient(90deg,#0284c7,var(--teal))"></div>
+          </div>
+          <p class="prog-hint">📌 護照正本、護照影本、暈船藥三件一定要先放進包包！</p>
+        </div>
+
+        <!-- Add custom -->
+        <div class="glass-card add-card">
+          <div class="add-form">
+            <input type="text" id="custom-item" placeholder="新增自訂行李 (例如：防曬乳、抗敏藥)...">
+            <button class="btn-primary" id="add-item-btn">➕ 新增</button>
+          </div>
+        </div>
+
+        <!-- Columns -->
+        <div class="chk-columns">
+          <div class="glass-card chk-col">
+            <h4>🚨 核心證件</h4>
+            <ul class="chk-list" id="chk-essential"></ul>
+          </div>
+          <div class="glass-card chk-col">
+            <h4>👕 服飾用品</h4>
+            <ul class="chk-list" id="chk-clothing"></ul>
+          </div>
+          <div class="glass-card chk-col">
+            <h4>🎒 自訂裝備</h4>
+            <ul class="chk-list" id="chk-custom"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.app-wrapper -->
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <span class="footer-ship">🛳️</span>
+    <p class="footer-copy">© 2026 探索夢號互動旅遊規劃指南 · Dream Cruises Ishigaki Flash Guide</p>
+    <p class="footer-sig">Integrated by t-s-y for summer travel 2026</p>
+  </footer>
+
+  <!-- ===========================
+       INLINE JAVASCRIPT
+  =========================== -->
+  <script>
+  /* ========================================
+     DATA
+  ======================================== */
+  const ROUTES = {
+    "4d3n": {
+      name: "4天3夜 (那霸+石垣島)",
+      days: [
+        { day:1, name:"基隆啟航", port:"啟航日 (海上巡航)", limit:0,
+          desc:"辦理登船，登上探索夢號！下午 16:00 啟航。盡情享受郵輪設施、歡迎晚宴與夜晚星光劇場秀。",
+          attrs:[] },
+        { day:2, name:"那霸港", port:"沖繩那霸 (Naha)", limit:8.5,
+          desc:"沖繩縣首府，融合古琉球王國與日式現代繁華。大眾交通便利，極適合血拼與散步。",
+          attrs:[
+            { id:"naha_kokusai", name:"國際通大道", cat:"shop", emoji:"🛍️", rating:4.5, time:2.5, cost:0, transport:"單軌電車 (10分)", desc:"那霸最繁華的商業大道，藥妝店、土產店、唐吉訶德一應俱全，是血拼天堂。" },
+            { id:"naha_shuri",   name:"首里城公園", cat:"culture", emoji:"🏰", rating:4.7, time:2.0, cost:400, transport:"計程車 (20分)", desc:"琉球王國象徵，世界文化遺產，展示獨特的閩日融合建築風格，2019年後重建中仍開放參觀。" },
+            { id:"naha_naminoue", name:"波上宮神社", cat:"culture", emoji:"⛩️", rating:4.6, time:1.0, cost:0, transport:"步行 (15分)", desc:"建於海邊斷崖的絕美神社，神聖壯觀，可在此參拜祈福並欣賞旁邊的白色沙灘。" },
+            { id:"naha_makishi", name:"第一牧志公設市場", cat:"food", emoji:"🍣", rating:4.4, time:1.5, cost:1500, transport:"單軌電車 (15分)", desc:"沖繩廚房！一樓選購新鮮海鮮、沖繩石垣牛，直接拿到二樓餐廳代客料理，超新鮮體驗。" }
+          ]
+        },
+        { day:3, name:"石垣島", port:"石垣島 (Ishigaki)", limit:7.0,
+          desc:"以米其林三星川平灣及石垣牛聞名。交通較不便，建議預約包車或自駕遊覽。",
+          attrs:[
+            { id:"ishigaki_kabira", name:"川平灣 (玻璃船)", cat:"view", emoji:"🏝️", rating:4.9, time:2.0, cost:1200, transport:"包車 (35分)", desc:"米其林三星奇景！海水因光線折射呈現翡翠藍綠，搭乘玻璃底船近距離觀看珊瑚礁與海龜。" },
+            { id:"ishigaki_cave", name:"石垣島鐘乳石洞", cat:"view", emoji:"🪨", rating:4.5, time:1.0, cost:1080, transport:"計程車 (15分)", desc:"日本最南端大型鐘乳石洞，步道涼爽平整，夢幻彩色霓虹點燈，夏天避暑防雨首選。" },
+            { id:"ishigaki_beef", name:"石垣牛燒肉&伴手禮", cat:"food", emoji:"🥩", rating:4.8, time:2.0, cost:4500, transport:"計程車 (10分)", desc:"市區頂級石垣牛燒肉午餐，配合 Euglena Mall 採購辣油、黑糖、工藝品，血拼與美食一次到位。" },
+            { id:"ishigaki_taketomi", name:"竹富島水牛車體驗", cat:"culture", emoji:"🐃", rating:4.7, time:3.5, cost:3000, transport:"渡輪+水牛車 (35分)", desc:"搭船15分鐘抵竹富島，乘牛車隨三線弦琴漫步紅瓦古厝與星砂海灘，最療癒的離島體驗。" }
+          ]
+        },
+        { day:4, name:"返抵基隆", port:"海上巡航→基隆港", limit:0,
+          desc:"下午 16:00 左右返抵基隆。悠閒享用船上午餐後辦理行李認領與通關。",
+          attrs:[] }
+      ]
+    },
+    "8d7n": {
+      name: "8天7夜 (高知+橫濱+清水+大阪)",
+      days: [
+        { day:1, name:"基隆啟航", port:"啟航日", limit:0, desc:"下午登船，熟悉設施，晚上享用海鮮大餐。", attrs:[] },
+        { day:2, name:"海上巡航", port:"海上巡航日", limit:0, desc:"全天航行，體驗泳池、露天電影院與劇院秀。", attrs:[] },
+        { day:3, name:"高知港", port:"四國高知 (Kochi)", limit:8.0, desc:"幕末志士坂本龍馬的故鄉，面朝太平洋，盛產鰹魚與清酒。",
+          attrs:[
+            { id:"kochi_castle", name:"高知城", cat:"culture", emoji:"🏯", rating:4.6, time:1.5, cost:420, transport:"路面電車 (15分)", desc:"日本現存12天守之一，全木造古色古香，登頂可俯瞰高知市街全景。" },
+            { id:"kochi_hirome", name:"弘人市場", cat:"food", emoji:"🔥", rating:4.8, time:1.5, cost:1200, transport:"路面電車 (15分)", desc:"超大型在地美食市集，必吃特產「稻草燒鰹魚」，外焦裡嫩香氣逼人。" },
+            { id:"kochi_katsura", name:"桂濱海灘", cat:"view", emoji:"🌊", rating:4.5, time:2.0, cost:0, transport:"接駁巴士 (30分)", desc:"弓形美麗沙灘，豎立著坂本龍馬眺望太平洋的巨大銅像，海景震撼人心。" }
+          ]
+        },
+        { day:4, name:"橫濱港", port:"東京橫濱 (Yokohama)", limit:10.0, desc:"港灣都市橫濱，擁有時尚紅磚倉庫；亦可搭鐵路快速前往東京市區。",
+          attrs:[
+            { id:"yoko_minato", name:"港未來21&紅磚倉庫", cat:"shop", emoji:"🎡", rating:4.7, time:2.5, cost:0, transport:"地鐵 (10分)", desc:"海濱文創購物區，紅磚倉庫有許多雜貨美食，周邊有巨型摩天輪，氣氛浪漫。" },
+            { id:"yoko_china", name:"橫濱中華街", cat:"food", emoji:"🥟", rating:4.3, time:1.5, cost:1000, transport:"步行 (12分)", desc:"日本最大中華街，充滿各式小吃（生煎包、肉包）與異國風情建築。" },
+            { id:"yoko_tokyo", name:"東京淺草寺快閃", cat:"culture", emoji:"🏮", rating:4.8, time:5.0, cost:1500, transport:"鐵路 (50分)", desc:"搭乘鐵路前往東京，參拜歷史悠久的淺草寺，仲見世通採購特色點心。" }
+          ]
+        },
+        { day:5, name:"清水港", port:"靜岡清水 (Shimizu)", limit:8.0, desc:"遠眺富士山的絕佳良港，也是《櫻桃小丸子》故事的發生地。",
+          attrs:[
+            { id:"shim_miho", name:"三保松原 (富士山景)", cat:"view", emoji:"🗻", rating:4.8, time:2.0, cost:0, transport:"巴士 (25分)", desc:"世界文化遺產，沿黑沙灘漫遊萬株松林，以白雪皚皚富士山為背景，堪稱絕景。" },
+            { id:"shim_maruko", name:"清水夢幻廣場&小丸子樂園", cat:"shop", emoji:"🎒", rating:4.7, time:2.0, cost:1000, transport:"免費接駁 (10分)", desc:"港口旁娛樂購物商場，內有全日本唯一重現小丸子生活場景的主題博物館。" },
+            { id:"shim_fish", name:"清水港魚市場", cat:"food", emoji:"🐟", rating:4.6, time:1.5, cost:2000, transport:"計程車 (5分)", desc:"港口旁直接品嚐清水鮪魚生魚片飯，食材極為新鮮，是一大飲食亮點。" }
+          ]
+        },
+        { day:6, name:"大阪港", port:"關西大阪 (Osaka)", limit:9.0, desc:"日本關西第一大城，美食與娛樂重鎮，鄰近古都京都與神戶。",
+          attrs:[
+            { id:"osaka_castle", name:"大阪城公園&天守閣", cat:"culture", emoji:"🏯", rating:4.7, time:2.0, cost:600, transport:"地鐵 (20分)", desc:"豐臣秀吉建造的名城，氣勢磅礴，周邊公園林木茂盛，是拍照打卡名所。" },
+            { id:"osaka_doton", name:"道頓堀&心齋橋", cat:"shop", emoji:"🛒", rating:4.8, time:3.0, cost:0, transport:"地鐵 (15分)", desc:"關西最繁華購物鬧區，招牌林立，必與固力果跑跑人合照，品嚐章魚燒與大阪燒。" },
+            { id:"osaka_kyoto", name:"京都清水寺一日快閃", cat:"culture", emoji:"⛩️", rating:4.9, time:5.5, cost:2500, transport:"遊覽車 (60分)", desc:"搭乘觀光車直達京都，朝聖清水寺與二三年坂古街，體驗古都魅力。" }
+          ]
+        },
+        { day:7, name:"返航巡航", port:"返航海上巡航", limit:0, desc:"返航途中享受SPA、溫水泳池與船長道別派對。", attrs:[] },
+        { day:8, name:"抵達基隆", port:"抵達基隆港", limit:0, desc:"早上抵港，辦理行李認領與通關後返回家。", attrs:[] }
+      ]
+    },
+    "3d2n": {
+      name: "3天2夜 (石垣島快閃)",
+      days: [
+        { day:1, name:"基隆啟航", port:"啟航日", limit:0, desc:"登船放空，晚上前往甲板吹海風、看星空劇場，感受郵輪生活的開始。", attrs:[] },
+        { day:2, name:"石垣島", port:"石垣島快閃", limit:8.0, desc:"快閃石垣島一日遊！時間緊湊，建議精選 1～2 個重點景點，川平灣必去！",
+          attrs:[
+            { id:"ishigaki_kabira_3d", name:"川平灣 (玻璃船)", cat:"view", emoji:"🏝️", rating:4.9, time:2.0, cost:1200, transport:"預約包車 (35分)", desc:"米其林三星奇景！海水隨光線折射呈現多種藍綠色，玻璃底船觀看珊瑚礁與海龜，不可錯過。" },
+            { id:"ishigaki_cave_3d", name:"石垣島鐘乳石洞", cat:"view", emoji:"🪨", rating:4.5, time:1.0, cost:1080, transport:"計程車 (15分)", desc:"日本最南端大型鐘乳石洞，涼爽步道，夢幻彩色霓虹燈區，是快閃行程的絕佳中繼站。" },
+            { id:"ishigaki_beef_3d", name:"石垣牛燒肉&伴手禮", cat:"food", emoji:"🥩", rating:4.8, time:2.0, cost:4500, transport:"計程車 (10分)", desc:"吃一頓頂級石垣牛燒肉午餐，Euglena Mall採購辣油、黑糖與手工藝品，美食&購物一次搞定。" }
+          ]
+        },
+        { day:3, name:"返抵基隆", port:"抵港日", limit:0, desc:"中午抵達基隆港，享用完船上午餐後辦理通關，快閃旅程完美落幕！", attrs:[] }
+      ]
+    }
+  };
+
+  /* ========================================
+     APP STATE
+  ======================================== */
+  const STORAGE_KEY = "dream_cruise_state";
+  const CHK_STATES  = "dream_cruise_chk";
+
+  let state = {
+    route: "3d2n",
+    dayIdx: 1,
+    itineraries: {},
+    custom: []
+  };
+
+  function loadState() {
+    try {
+      const s = localStorage.getItem(STORAGE_KEY);
+      if (s) state = { ...state, ...JSON.parse(s) };
+      document.getElementById("route-selector").value = state.route;
+    } catch(e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+    calculateBudget();
+  }
+
+  /* ========================================
+     HELPERS
+  ======================================== */
+  const catName = c => ({ view:"🏞️ 自然景觀", shop:"🛍️ 購物商圈", food:"🥩 美食佳餚", culture:"🏯 歷史人文" }[c] || "其他");
+  const catColor = c => ({ view:"bg-view", shop:"bg-shop", food:"bg-food", culture:"bg-culture" }[c] || "bg-view");
+
+  function getCurrentDay() {
+    return ROUTES[state.route].days[state.dayIdx];
+  }
+
+  function getItinKey() {
+    return `${state.route}_${state.dayIdx}`;
+  }
+
+  /* ========================================
+     PLANNER
+  ======================================== */
+  function renderPlanner() {
+    const day = getCurrentDay();
+    const route = ROUTES[state.route];
+
+    // Port card
+    document.getElementById("port-title").textContent = `第 ${day.day} 天：${day.name}`;
+    document.getElementById("port-desc").textContent = day.desc;
+
+    const timeBadge  = document.getElementById("port-time-badge");
+    const alertBadge = document.getElementById("port-alert-badge");
+    if (day.limit > 0) {
+      timeBadge.style.display = "inline-flex";
+      alertBadge.style.display = "inline-flex";
+      timeBadge.textContent = `⏱️ 停靠: ${day.limit} 小時`;
+    } else {
+      timeBadge.style.display = "none";
+      alertBadge.style.display = "none";
+    }
+
+    // Day pills
+    const pillsEl = document.getElementById("day-pills");
+    pillsEl.innerHTML = "";
+    route.days.forEach((d, i) => {
+      const btn = document.createElement("button");
+      btn.className = `day-pill ${i === state.dayIdx ? "active" : ""}`;
+      btn.textContent = d.name;
+      btn.onclick = () => { state.dayIdx = i; saveState(); renderPlanner(); };
+      pillsEl.appendChild(btn);
+    });
+
+    // Attractions
+    const listEl = document.getElementById("attractions-list");
+    listEl.innerHTML = "";
+    if (!day.attrs || day.attrs.length === 0) {
+      listEl.innerHTML = `<div class="timeline-empty"><p>🌊 海上巡航日 / 返港日：享受船上泳池、免稅店、劇場秀、SPA！</p></div>`;
+    } else {
+      const added = state.itineraries[getItinKey()] || [];
+      day.attrs.forEach(attr => {
+        const isAdded = added.includes(attr.id);
+        const card = document.createElement("div");
+        card.className = "attr-card";
+        card.style.flexDirection = "column";
+        card.style.height = "auto";
+        card.innerHTML = `
+          <div style="display:flex;height:126px;">
+            <div class="attr-thumb ${catColor(attr.cat)}">
+              <span class="big-emoji">${attr.emoji}</span>
+              <span class="cat-badge">${catName(attr.cat)}</span>
+            </div>
+            <div class="attr-body">
+              <div>
+                <h4>${attr.name}</h4>
+                <div class="meta-pills">
+                  <span class="mpill gold">⭐ ${attr.rating}</span>
+                  <span class="mpill">⏱️ ${attr.time}h</span>
+                  <span class="mpill">🚗 ${attr.transport}</span>
+                </div>
+              </div>
+              <div class="attr-footer">
+                <span class="attr-price">${attr.cost > 0 ? "¥" + attr.cost.toLocaleString() : "🆓 免費"}</span>
+                <button class="btn-add" ${isAdded ? 'disabled style="opacity:0.4"' : ""}>
+                  ${isAdded ? "已排入 ✓" : "➕ 排入"}
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="attr-detail-panel" id="detail-${attr.id}">
+            <div class="detail-grid">
+              <div class="detail-cell">
+                <div class="label">評分</div>
+                <div class="value">⭐ ${attr.rating} / 5.0</div>
+              </div>
+              <div class="detail-cell">
+                <div class="label">停留時間</div>
+                <div class="value">${attr.time} 小時</div>
+              </div>
+              <div class="detail-cell">
+                <div class="label">門票費用</div>
+                <div class="value">${attr.cost > 0 ? "¥ " + attr.cost.toLocaleString() : "免費"}</div>
+              </div>
+            </div>
+            <p class="detail-desc">${attr.desc}</p>
+          </div>
+        `;
+
+        // Toggle detail panel
+        card.querySelector(".attr-thumb, h4").addEventListener = null;
+        card.addEventListener("click", e => {
+          if (e.target.closest(".btn-add")) return;
+          const panel = card.querySelector(".attr-detail-panel");
+          panel.classList.toggle("open");
+        });
+
+        // Add to itinerary
+        const addBtn = card.querySelector(".btn-add");
+        if (!isAdded) {
+          addBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            addToItin(attr.id);
+          });
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    // Render timeline
+    renderTimeline(day);
+  }
+
+  function renderTimeline(day) {
+    const tl = document.getElementById("timeline");
+    const selected = state.itineraries[getItinKey()] || [];
+
+    if (selected.length === 0) {
+      tl.innerHTML = `<div class="timeline-empty"><p>🔍 點擊右方推薦景點「➕ 排入」今日行程</p></div>`;
+      document.getElementById("time-estimate").textContent = "預估: 0 小時";
+      document.getElementById("prog-fill").style.width = "0%";
+      document.getElementById("prog-fill").classList.remove("overtime");
+      return;
+    }
+
+    tl.innerHTML = "";
+    let totalH = 0;
+
+    selected.forEach((id, i) => {
+      const attr = day.attrs.find(a => a.id === id);
+      if (!attr) return;
+      totalH += attr.time;
+      if (i > 0) totalH += 0.5;
+
+      const item = document.createElement("div");
+      item.className = "timeline-item";
+      item.innerHTML = `
+        <div class="tl-card">
+          <div class="tl-info">
+            <h4>${i + 1}. ${attr.emoji} ${attr.name}</h4>
+            <p>🚗 ${attr.transport}</p>
+          </div>
+          <div class="tl-actions">
+            <span class="tl-time-badge">${attr.time}h</span>
+            <button class="btn-remove" title="移除">✕</button>
+          </div>
+        </div>
+      `;
+      item.querySelector(".btn-remove").onclick = e => {
+        e.stopPropagation();
+        removeFromItin(id);
+      };
+      tl.appendChild(item);
+    });
+
+    totalH = Math.round(totalH * 10) / 10;
+    const estEl = document.getElementById("time-estimate");
+    const limit  = day.limit || 1;
+    const pct    = Math.min((totalH / limit) * 100, 100);
+    const fill   = document.getElementById("prog-fill");
+
+    document.getElementById("prog-limit").textContent = `限額 ${limit}h`;
+    fill.style.width = pct + "%";
+
+    if (totalH > limit) {
+      fill.classList.add("overtime");
+      estEl.innerHTML = `預估: <span style="color:var(--coral)">${totalH}h ⚠️超時!</span>`;
+    } else {
+      fill.classList.remove("overtime");
+      estEl.textContent = `預估: ${totalH} 小時`;
+    }
+  }
+
+  function addToItin(id) {
+    const key = getItinKey();
+    if (!state.itineraries[key]) state.itineraries[key] = [];
+    if (!state.itineraries[key].includes(id)) {
+      state.itineraries[key].push(id);
+      saveState();
+      renderPlanner();
+    }
+  }
+
+  function removeFromItin(id) {
+    const key = getItinKey();
+    if (state.itineraries[key]) {
+      state.itineraries[key] = state.itineraries[key].filter(x => x !== id);
+      saveState();
+      renderPlanner();
+    }
+  }
+
+  /* ========================================
+     DIRECTORY
+  ======================================== */
+  function renderDirectory() {
+    const searchVal = (document.getElementById("dir-search").value || "").toLowerCase().trim();
+    const activeFilter = (document.querySelector(".fpill.active") || {}).dataset.filter || "all";
+
+    let all = [];
+    ROUTES[state.route].days.forEach(d => {
+      (d.attrs || []).forEach(a => all.push({ ...a, portName: d.port }));
+    });
+
+    const filtered = all.filter(a => {
+      const matchSearch = !searchVal ||
+        a.name.toLowerCase().includes(searchVal) ||
+        a.desc.toLowerCase().includes(searchVal) ||
+        a.portName.toLowerCase().includes(searchVal);
+      const matchCat = activeFilter === "all" || a.cat === activeFilter;
+      return matchSearch && matchCat;
+    });
+
+    const grid = document.getElementById("dir-grid");
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="timeline-empty" style="grid-column:1/-1"><p>😢 查無符合景點，請換個搜尋詞</p></div>`;
+      return;
+    }
+
+    filtered.forEach(a => {
+      const card = document.createElement("div");
+      card.className = "dir-card";
+      card.innerHTML = `
+        <div class="dir-banner ${catColor(a.cat)}" data-emoji="${a.emoji}">
+          <span class="dir-port-tag">${a.portName}</span>
+          <span class="dir-rating">⭐ ${a.rating}</span>
+        </div>
+        <div class="dir-body">
+          <div>
+            <h4>${a.emoji} ${a.name}</h4>
+            <p class="dir-desc">${a.desc}</p>
+          </div>
+          <div class="dir-meta">
+            <div class="dir-meta-row"><span>建議停留:</span><strong>${a.time} 小時</strong></div>
+            <div class="dir-meta-row"><span>交通方式:</span><strong>${a.transport}</strong></div>
+            <div class="dir-meta-row"><span>門票費用:</span><strong>${a.cost > 0 ? "¥" + a.cost.toLocaleString() : "免費"}</strong></div>
+          </div>
+        </div>
+        <div class="dir-compare" id="dc-${a.id}">
+          <div class="compare-bars">
+            <div class="cbar-row">
+              <span class="cbar-label">綜合評分</span>
+              <div class="cbar-track"><div class="cbar-fill" style="width:${(a.rating/5*100).toFixed(0)}%;background:var(--gold)"></div></div>
+              <span class="cbar-val">${a.rating}</span>
+            </div>
+            <div class="cbar-row">
+              <span class="cbar-label">性價比</span>
+              <div class="cbar-track"><div class="cbar-fill" style="width:${a.cost === 0 ? 100 : Math.max(20, 100 - a.cost/60)}%;background:var(--teal)"></div></div>
+              <span class="cbar-val">${a.cost === 0 ? "免費" : "★★★"}</span>
+            </div>
+            <div class="cbar-row">
+              <span class="cbar-label">打卡熱度</span>
+              <div class="cbar-track"><div class="cbar-fill" style="width:${(a.rating * 18).toFixed(0)}%;background:var(--coral)"></div></div>
+              <span class="cbar-val">${a.rating >= 4.7 ? "🔥熱" : a.rating >= 4.4 ? "推薦" : "普通"}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Toggle compare panel
+      card.addEventListener("click", () => {
+        const panel = document.getElementById(`dc-${a.id}`);
+        const isOpen = panel.classList.contains("open");
+        // Close all others
+        document.querySelectorAll(".dir-compare.open").forEach(p => p.classList.remove("open"));
+        if (!isOpen) panel.classList.add("open");
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  /* ========================================
+     BUDGET
+  ======================================== */
+  function calculateBudget() {
+    const guests    = parseInt(document.getElementById("budget-guests").value) || 2;
+    const cabin     = document.getElementById("budget-cabin").value;
+    const isWifi    = document.getElementById("budget-wifi").checked;
+    const isExcur   = document.getElementById("budget-excur").checked;
+    const isFood    = document.getElementById("budget-food").checked;
+
+    const route = state.route;
+    let numDays = 4, numPorts = 2;
+    if (route === "8d7n") { numDays = 8; numPorts = 4; }
+    if (route === "3d2n") { numDays = 3; numPorts = 1; }
+
+    const prices = { interior:12900, oceanview:15900, balcony:19900, palace:39900 };
+    const names  = {
+      interior:"標準內側客房 (NT$ 12,900/人)",
+      oceanview:"精選海景客房 (NT$ 15,900/人)",
+      balcony:"露台客房 (NT$ 19,900/人)",
+      palace:"👑 The Palace 皇宮套房 (NT$ 39,900/人)"
+    };
+
+    const cabinTotal   = prices[cabin] * guests;
+    const wifiTotal    = isWifi  ? 450 * numDays * guests : 0;
+    const excurTotal   = isExcur ? 2500 * numPorts * guests : 0;
+    const foodTotal    = isFood  ? 1500 * guests : 0;
+    const taxTotal     = 3000 * guests;
+    const gratuityTotal= 600 * numDays * guests;
+
+    let localTotal = 0;
+    ROUTES[state.route].days.forEach((d, idx) => {
+      const sel = state.itineraries[`${state.route}_${idx}`] || [];
+      sel.forEach(id => {
+        const a = d.attrs.find(x => x.id === id);
+        if (a && a.cost > 0) localTotal += a.cost * 0.22 * guests;
+      });
+    });
+    localTotal = Math.round(localTotal);
+
+    const grand = cabinTotal + wifiTotal + excurTotal + foodTotal + taxTotal + gratuityTotal + localTotal;
+    const perPerson = Math.round(grand / guests);
+
+    document.getElementById("grand-total").textContent = `NT$ ${grand.toLocaleString()}`;
+    document.getElementById("per-person").textContent  = `NT$ ${perPerson.toLocaleString()}`;
+
+    const items = document.getElementById("receipt-items");
+    items.innerHTML = `
+      <div class="ri"><span class="ri-label">${names[cabin]} × ${guests}人</span><span class="ri-val">NT$ ${cabinTotal.toLocaleString()}</span></div>
+      <div class="ri"><span class="ri-label">港口稅 & 行政規費 (NT$ 3,000/人)</span><span class="ri-val">NT$ ${taxTotal.toLocaleString()}</span></div>
+      <div class="ri"><span class="ri-label">船員服務費 (NT$ 600 × ${numDays}晚)</span><span class="ri-val">NT$ ${gratuityTotal.toLocaleString()}</span></div>
+      ${isWifi  ? `<div class="ri"><span class="ri-label">Wi-Fi (NT$ 450 × ${numDays}天 × ${guests}台)</span><span class="ri-val">NT$ ${wifiTotal.toLocaleString()}</span></div>` : ""}
+      ${isExcur ? `<div class="ri"><span class="ri-label">岸上觀光 (NT$ 2,500 × ${numPorts}港 × ${guests}人)</span><span class="ri-val">NT$ ${excurTotal.toLocaleString()}</span></div>` : ""}
+      ${isFood  ? `<div class="ri"><span class="ri-label">付費餐廳升級 × ${guests}人</span><span class="ri-val">NT$ ${foodTotal.toLocaleString()}</span></div>` : ""}
+      ${localTotal > 0 ? `<div class="ri"><span class="ri-label">行程景點門票&餐飲 (日圓換算)</span><span class="ri-val">NT$ ${localTotal.toLocaleString()}</span></div>` : ""}
+    `;
+  }
+
+  /* ========================================
+     CHECKLIST
+  ======================================== */
+  const DEFAULT_CHK = {
+    essential: [
+      { id:"e_passport", name:"護照正本 (效期6個月以上)" },
+      { id:"e_copy",     name:"護照影本 2 份 (日本登岸查驗用)" },
+      { id:"e_currency", name:"日圓現金與海外信用卡" },
+      { id:"e_meds",     name:"個人常用藥物與暈船藥" },
+      { id:"e_cruise",   name:"郵輪確認函與登船二維碼" }
+    ],
+    clothing: [
+      { id:"c_shoes",   name:"舒適健走鞋 (石垣島步行量大)" },
+      { id:"c_swim",    name:"泳裝、泳帽 (船上泳池必備)" },
+      { id:"c_jacket",  name:"防風薄外套 (海上夜晚風大)" },
+      { id:"c_casual",  name:"商務休閒服 (西餐廳有服儀要求)" },
+      { id:"c_suncare", name:"防曬乳 SPF50+ (石垣島紫外線強)" }
+    ]
+  };
+
+  function loadChkStates() {
+    try { return JSON.parse(localStorage.getItem(CHK_STATES) || "{}"); } catch(e) { return {}; }
+  }
+
+  function saveChkStates(s) {
+    try { localStorage.setItem(CHK_STATES, JSON.stringify(s)); } catch(e) {}
+  }
+
+  function renderChecklist() {
+    const states = loadChkStates();
+    let total = 0, done = 0;
+
+    function makeList(items, el, isCustom) {
+      el.innerHTML = "";
+      if (!items.length) {
+        el.innerHTML = `<li style="padding:8px 0;color:var(--text-dim);font-size:0.85rem">暫無項目</li>`;
+        return;
+      }
+      items.forEach(item => {
+        total++;
+        const checked = isCustom ? item.completed : (states[item.id] || false);
+        if (checked) done++;
+
+        const li = document.createElement("li");
+        li.className = `chk-item ${checked ? "completed" : ""}`;
+
+        const cbId = "chk_" + item.id;
+        li.innerHTML = `
+          <label class="cbx-label" for="${cbId}" style="padding-left:33px;font-size:0.88rem;margin:0;cursor:pointer">
+            <input type="checkbox" id="${cbId}" ${checked ? "checked" : ""}>
+            <span class="cbx-mark"></span>
+            ${item.name}
+          </label>
+          ${isCustom ? `<button class="btn-del" title="刪除">🗑️</button>` : ""}
+        `;
+
+        li.querySelector("input").onchange = e => {
+          if (isCustom) { item.completed = e.target.checked; saveState(); }
+          else { const s = loadChkStates(); s[item.id] = e.target.checked; saveChkStates(s); }
+          renderChecklist();
+        };
+
+        if (isCustom) {
+          li.querySelector(".btn-del").onclick = () => {
+            state.custom = state.custom.filter(x => x.id !== item.id);
+            saveState();
+            renderChecklist();
+          };
+        }
+
+        el.appendChild(li);
+      });
+    }
+
+    makeList(DEFAULT_CHK.essential, document.getElementById("chk-essential"), false);
+    makeList(DEFAULT_CHK.clothing,  document.getElementById("chk-clothing"),  false);
+    makeList(state.custom,          document.getElementById("chk-custom"),     true);
+
+    const pct = total > 0 ? Math.round(done / total * 100) : 0;
+    document.getElementById("chk-pct").textContent = pct + "%";
+    document.getElementById("chk-prog-fill").style.width = pct + "%";
+  }
+
+  /* ========================================
+     INIT
+  ======================================== */
+  function init() {
+    loadState();
+
+    // Find best default day
+    const days = ROUTES[state.route].days;
+    if (!days[state.dayIdx] || days[state.dayIdx].attrs.length === 0) {
+      state.dayIdx = days.findIndex(d => d.attrs && d.attrs.length > 0);
+      if (state.dayIdx === -1) state.dayIdx = 0;
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById(tab).classList.add("active");
+        if (tab === "directory") renderDirectory();
+        if (tab === "budget")    calculateBudget();
+        if (tab === "checklist") renderChecklist();
+      });
+    });
+
+    // Route selector
+    document.getElementById("route-selector").addEventListener("change", e => {
+      state.route = e.target.value;
+      state.dayIdx = ROUTES[state.route].days.findIndex(d => d.attrs && d.attrs.length > 0);
+      if (state.dayIdx === -1) state.dayIdx = 0;
+      saveState();
+      renderPlanner();
+    });
+
+    // Budget controls
+    document.getElementById("guests-minus").onclick = () => {
+      const el = document.getElementById("budget-guests");
+      if (parseInt(el.value) > 1) { el.value--; calculateBudget(); }
+    };
+    document.getElementById("guests-plus").onclick = () => {
+      const el = document.getElementById("budget-guests");
+      if (parseInt(el.value) < 10) { el.value++; calculateBudget(); }
+    };
+    ["budget-cabin","budget-wifi","budget-excur","budget-food"].forEach(id => {
+      document.getElementById(id).addEventListener("change", calculateBudget);
+    });
+
+    // Directory search & filter
+    document.getElementById("dir-search").addEventListener("input", renderDirectory);
+    document.querySelectorAll(".fpill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".fpill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderDirectory();
+      });
+    });
+
+    // Checklist add item
+    document.getElementById("add-item-btn").addEventListener("click", () => {
+      const input = document.getElementById("custom-item");
+      const name  = input.value.trim();
+      if (!name) return;
+      state.custom.push({ id:"c_" + Date.now(), name, completed: false });
+      input.value = "";
+      saveState();
+      renderChecklist();
+    });
+
+    document.getElementById("custom-item").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("add-item-btn").click();
+    });
+
+    // Initial renders
+    renderPlanner();
+    renderDirectory();
+    calculateBudget();
+    renderChecklist();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
